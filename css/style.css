@@ -1,0 +1,531 @@
+/* ============================================
+   Haakdraad — stylesheet
+   ============================================ */
+
+:root {
+    --kleur-achtergrond: #EFEAE0;
+    --kleur-paneel: #E4DED2;
+    --kleur-inkt: #2B2A28;
+    --kleur-inkt-zacht: #5A5750;
+    --kleur-bramenrood: #A63D40;
+    --kleur-mosgroen: #4C6444;
+    --kleur-oker: #C98A3B;
+    --kleur-leisteen: #4A6FA5;
+    --lettertype-kop: 'Fraunces', Georgia, serif;
+    --lettertype-body: 'Karla', -apple-system, sans-serif;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--lettertype-body);
+    background: var(--kleur-achtergrond);
+    color: var(--kleur-inkt);
+    line-height: 1.55;
+    /* "Sticky footer"-techniek: body is minstens zo hoog als het scherm
+       (min-height: 100vh) en is een flex-container in kolomrichting. Zo kan
+       .site-main hieronder de resterende ruimte opvullen, waardoor de footer
+       altijd onderaan blijft staan — ook op korte pagina's zoals inloggen.php,
+       in plaats van er los onder te hangen met een lege witte strook eronder. */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    font-family: var(--lettertype-kop);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 0.5em;
+}
+
+a { color: var(--kleur-bramenrood); }
+
+/* ---------- Header & navigatie ---------- */
+.site-header {
+    background: var(--kleur-inkt);
+    color: #F5F1E8;
+    position: relative; 
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #F5F1E8;
+}
+
+.logo-tekst {
+    font-family: var(--lettertype-kop);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+/* Roterend logo: continue, GPU-vriendelijke CSS-animatie */
+.logo-rotor {
+    width: 44px;
+    height: 44px;
+    animation: draai 12s linear infinite;
+    will-change: transform;
+}
+
+@keyframes draai {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-rotor { animation: none; }
+}
+
+.nav-lijst {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-lijst a {
+    display: block;
+    color: #F5F1E8;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.nav-lijst a:hover,
+.nav-lijst a:focus-visible {
+    background: rgba(245, 241, 232, 0.12);
+}
+
+.nav-lijst a.actief {
+    background: var(--kleur-bramenrood);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.nav-toggle span {
+    width: 24px;
+    height: 2px;
+    background: #F5F1E8;
+    display: block;
+}
+
+/* Vult de resterende ruimte tussen header en footer op (zie ook de
+   flex-instellingen op body hierboven), zodat de footer nooit los onder de
+   inhoud komt te hangen op korte pagina's. */
+.site-main {
+    flex: 1;
+}
+
+/* ---------- Schulprand (gehaakte scallop-rand als sectiescheiding) ---------- */
+.schulprand {
+    display: block;
+    width: 100%;
+    height: 24px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.hero p {
+    color: var(--kleur-inkt-zacht);
+    font-size: 1.1rem;
+    max-width: 46ch;
+}
+
+.hero-logo-groot {
+    width: 100%;
+    max-width: 260px;
+    justify-self: center;
+    animation: draai 18s linear infinite;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-logo-groot { animation: none; }
+}
+
+.knop {
+    display: inline-block;
+    background: var(--kleur-bramenrood);
+    color: #F5F1E8;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    margin-top: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--lettertype-body);
+    font-size: 1rem;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.knop:hover { background: #8c3235; transform: translateY(-1px); }
+
+.knop.secundair {
+    background: transparent;
+    color: var(--kleur-bramenrood);
+    border: 2px solid var(--kleur-bramenrood);
+}
+
+.knop.secundair:hover { background: rgba(166, 61, 64, 0.08); }
+
+/* ---------- Secties & kaarten ---------- */
+.sectie {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Titel en een actieknop (bv. "Nieuw project") naast elkaar, met wat ruimte
+   ertussen. Op smalle schermen vallen ze automatisch onder elkaar (flex-wrap),
+   zodat de knop niet van de rand af loopt. */
+.sectie-kop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sectie-kop h1 {
+    margin-bottom: 0;
+}
+
+.kaarten-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.kaart {
+    background: var(--kleur-paneel);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kaart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(43, 42, 40, 0.15);
+}
+
+.garen-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 2px solid rgba(0,0,0,0.1);
+}
+
+.status-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.status-badge.todo { background: #D8E1E8; color: #2E4A5E; }
+.status-badge.wip { background: #EBD9B6; color: #7A5416; }
+.status-badge.voltooid { background: #D3DEC9; color: #38512E; }
+
+/* Moeilijkheidsgraad-badges bij patronen — zelfde tinten als hierboven,
+   hergebruikt zodat het kleurenpalet consistent blijft: mosgroen voor
+   beginner, oker voor gevorderd, bramenrood voor expert. */
+.status-badge.beginner { background: #D3DEC9; color: #38512E; }
+.status-badge.gevorderd { background: #EBD9B6; color: #7A5416; }
+.status-badge.expert { background: #F3D3D2; color: #7A2320; }
+
+/* Fade-in animatie bij scrollen (via Intersection Observer, zie script.js) */
+.fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.zichtbaar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------- Formulieren ---------- */
+.formulier {
+    max-width: 560px;
+    background: var(--kleur-paneel);
+    padding: 28px;
+    border-radius: var(--radius);
+}
+
+.form-veld { margin-bottom: 18px; }
+
+.form-veld label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+}
+
+.form-veld input,
+.form-veld select,
+.form-veld textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #C9C2B3;
+    border-radius: 6px;
+    font-family: var(--lettertype-body);
+    font-size: 1rem;
+    background: #FBF9F4;
+}
+
+.form-veld input:focus,
+.form-veld select:focus,
+.form-veld textarea:focus {
+    outline: 3px solid var(--kleur-oker);
+    outline-offset: 1px;
+}
+
+.form-fout {
+    color: var(--kleur-bramenrood);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.melding {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.melding.succes {
+    background: #D3DEC9;
+    color: #38512E;
+    /* position: relative zorgt dat de garenspetters hieronder (die
+       position: absolute gebruiken) zich ten opzichte van dít vlak
+       positioneren, en niet ergens anders op de pagina. overflow: visible
+       zorgt dat de spetters ook buiten de rand van dit vlak zichtbaar
+       blijven terwijl ze naar buiten "spatten". */
+    position: relative;
+    overflow: visible;
+}
+.melding.fout { background: #F3D3D2; color: #7A2320; }
+
+/* Garenspetter-animatie: kleine gekleurde bolletjes die vanuit de melding
+   naar buiten spatten en vervagen — de visuele bevestiging dat er iets is
+   toegevoegd, verwijderd of aangepast. Elk bolletje krijgt zijn eigen
+   richting (--hoek) en kleur (--dot-kleur) mee via een inline style. */
+.spat {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot-kleur, var(--kleur-bramenrood));
+    opacity: 0;
+    animation: spat-uit 1.0s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes spat-uit {
+    0%   { opacity: 1; transform: rotate(var(--hoek)) translateY(0) scale(1); }
+    70%  { opacity: 1; transform: rotate(var(--hoek)) translateY(-50px) scale(1); }
+    100% { opacity: 0; transform: rotate(var(--hoek)) translateY(-50px) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spat { animation: none; opacity: 0; }
+}
+
+/* ---------- Filterbalk ---------- */
+.filterbalk {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filterbalk a {
+    text-decoration: none;
+    color: var(--kleur-inkt);
+    background: var(--kleur-paneel);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.filterbalk a.actief {
+    background: var(--kleur-inkt);
+    color: #F5F1E8;
+}
+
+/* ---------- Prioriteitenlijst (homepage) ---------- */
+.prioriteiten-lijst {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.prioriteit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--kleur-paneel);
+    border-radius: var(--radius);
+    padding: 16px;
+    flex-wrap: wrap;
+}
+
+/* De omhoog/omlaag-knoppen en het volgnummer staan in een smalle kolom links
+   van elk lijstitem. */
+.prioriteit-volgorde {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.prioriteit-nummer {
+    font-family: var(--lettertype-kop);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.pijl-knop {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--kleur-inkt);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.pijl-knop:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.prioriteit-inhoud {
+    flex: 1;
+    min-width: 220px;
+}
+
+.prioriteit-notitie-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.prioriteit-notitie-form textarea {
+    flex: 1;
+    min-width: 180px;
+    padding: 6px 8px;
+    border: 1px solid #C9C2B3;
+    border-radius: 6px;
+    font-family: var(--lettertype-body);
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+/* Kleinere variant van de bestaande .knop-stijl, voor compacte acties zoals
+   "Verwijderen" of "Notitie opslaan" binnen een lijstitem. */
+.knop.klein {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    margin-top: 0;
+}
+
+.prioriteit-toevoegen-form {
+    margin-top: 20px;
+    max-width: 480px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--kleur-inkt);
+    color: #C9C2B3;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsief ---------- */
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 32px 20px;
+    }
+
+    .hero p { margin: 0 auto; }
+
+    .nav-toggle { display: flex; }
+
+    .nav-lijst {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: var(--kleur-inkt);
+        flex-direction: column;
+        padding: 10px;
+        border-radius: var(--radius);
+        z-index: 10;
+    }
+
+    .nav-lijst.open { display: flex; }
+}
