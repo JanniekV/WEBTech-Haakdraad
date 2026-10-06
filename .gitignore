@@ -1,0 +1,8 @@
+# Door Composer gegenereerd (herstel met "composer install")
+/vendor/
+
+# Logbestanden bevatten e-mailadressen en gebruikersfeedback
+/logs/
+
+# Bevat inloggegevens voor de mailserver
+/includes/mail_config.php

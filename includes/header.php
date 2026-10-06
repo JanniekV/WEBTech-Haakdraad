@@ -46,6 +46,7 @@ $huidige_pagina = basename($_SERVER['PHP_SELF']);
                     <li><a href="projecten.php" class="<?= $huidige_pagina === 'projecten.php' || $huidige_pagina === 'project_toevoegen.php' || $huidige_pagina === 'project_bewerken.php' ? 'actief' : '' ?>">Projecten</a></li>
                     <li><a href="patronen.php" class="<?= $huidige_pagina === 'patronen.php' || $huidige_pagina === 'patroon_toevoegen.php' || $huidige_pagina === 'patroon_bewerken.php' ? 'actief' : '' ?>">Patronen</a></li>
                     <li><a href="backup.php" class="<?= $huidige_pagina === 'backup.php' ? 'actief' : '' ?>">Back-up</a></li>
+                    <li><a href="feedback.php" class="<?= $huidige_pagina === 'feedback.php' ? 'actief' : '' ?>">Feedback</a></li>
                     <li><a href="uitloggen.php">Uitloggen (<?= htmlspecialchars($_SESSION['gebruikersnaam']) ?>)</a></li>
                 <?php else: ?>
                     <li><a href="inloggen.php" class="<?= $huidige_pagina === 'inloggen.php' ? 'actief' : '' ?>">Inloggen</a></li>

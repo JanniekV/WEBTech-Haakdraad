@@ -4,8 +4,8 @@
 // geeft PDO je één consistente set aan methodes (->prepare(), ->execute(), ->fetch(), etc.) die voor meerdere databasesystemen werkt
 $db_host = 'localhost';
 $db_naam = 'haaktracker';
-$db_user = '';
-$db_wachtwoord = '';
+$db_user = 'root';
+$db_wachtwoord = 'root';
 
 // Maak een PDO-object aan voor de databaseverbinding
 try {
