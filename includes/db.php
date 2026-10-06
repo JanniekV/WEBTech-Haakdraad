@@ -2,10 +2,21 @@
 // Databaseverbinding via PDO (voorkomt SQL-injectie samen met prepared statements)
 // PDO staat voor PHP Data Objects.
 // geeft PDO je één consistente set aan methodes (->prepare(), ->execute(), ->fetch(), etc.) die voor meerdere databasesystemen werkt
-$db_host = 'localhost';
-$db_naam = 'haaktracker';
-$db_user = 'root';
-$db_wachtwoord = 'root';
+
+// De inloggegevens staan niet meer in dit bestand, maar in db_config.php. Dat
+// bestand staat in .gitignore, zodat de gegevens niet op GitHub terechtkomen.
+// Bestaat het bestand niet (bijvoorbeeld na een verse clone van GitHub), dan
+// krijg je een duidelijke melding in plaats van een onbegrijpelijke fout.
+if (!file_exists(__DIR__ . '/db_config.php')) {
+    die('db_config.php ontbreekt. Kopieer includes/db_config.example.php naar includes/db_config.php en vul je databasegegevens in.');
+}
+// require geeft de array terug die db_config.php met "return" teruggeeft
+$config = require __DIR__ . '/db_config.php';
+
+$db_host = $config['host'];
+$db_naam = $config['naam'];
+$db_user = $config['gebruiker'];
+$db_wachtwoord = $config['wachtwoord'];
 
 // Maak een PDO-object aan voor de databaseverbinding
 try {

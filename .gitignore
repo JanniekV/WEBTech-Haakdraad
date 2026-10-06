@@ -4,5 +4,7 @@
 # Logbestanden bevatten e-mailadressen en gebruikersfeedback
 /logs/
 
-# Bevat inloggegevens voor de mailserver
+# Bevatten inloggegevens (database en mailserver). De bestanden met
+# ".example" in de naam bevatten géén echte gegevens en horen wél op GitHub.
+/includes/db_config.php
 /includes/mail_config.php

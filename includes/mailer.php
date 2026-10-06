@@ -17,6 +17,11 @@ function stuur_feedback_bevestiging(string $naar_adres, string $naar_naam, strin
     }
     require_once $autoload;
 
+    // mail_config.php staat in .gitignore, dus na een verse clone van GitHub
+    // bestaat het nog niet. Dan geven we een duidelijke melding terug.
+    if (!file_exists(__DIR__ . '/mail_config.php')) {
+        return ['ok' => false, 'fout' => 'mail_config.php ontbreekt (kopieer mail_config.example.php).'];
+    }
     $config = require __DIR__ . '/mail_config.php';
 
     // true = PHPMailer gooit een Exception bij een fout, die we hieronder opvangen
