@@ -1,0 +1,8 @@
+/* Opmaak van de PDF-export (wordt door export/export_pdf.php ingelezen) */
+body { font-family: DejaVu Sans, sans-serif; font-size: 10px; color: #2B2A28; }
+h1 { font-size: 18px; color: #A63D40; margin-bottom: 2px; }
+p.sub { margin: 0 0 12px; color: #5A5750; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #4C6444; color: #fff; text-align: left; padding: 5px; }
+td { padding: 5px; border-bottom: 1px solid #E4DED2; vertical-align: top; }
+tr:nth-child(even) td { background: #EFEAE0; }

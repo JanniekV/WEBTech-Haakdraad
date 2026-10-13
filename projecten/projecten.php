@@ -5,6 +5,7 @@ $basis = '../';
 // Databaseverbinding laden en de paginatitel instellen vóórdat de gedeelde header wordt ingeladen (header.php gebruikt $paginatitel voor de <title>-tag)
 require __DIR__ . '/../includes/db.php';
 require __DIR__ . '/../includes/auth.php';
+require __DIR__ . '/../includes/helpers.php';
 vereis_login();
 
 $paginatitel = 'Projecten';
@@ -35,6 +36,9 @@ $projecten = $stmt->fetchAll();
 // vorige pagina (zoals net een project verwijderen op project_bewerken.php).
 $flash_bericht = haal_flash_bericht();
 
+// De garenkleuren van de projecten worden als CSS-klassen in de <head> gezet (zie includes/helpers.php)
+$extra_css = kleur_css(array_column($projecten, 'garenkleur'));
+
 require __DIR__ . '/../includes/header.php';
 ?>
 
@@ -47,12 +51,12 @@ require __DIR__ . '/../includes/header.php';
     <?php if ($flash_bericht): ?>
         <div class="melding succes">
             <?= htmlspecialchars($flash_bericht) ?>
-            <span class="spat" style="--hoek:0deg; --dot-kleur:#A63D40;"></span>
-            <span class="spat" style="--hoek:45deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:90deg; --dot-kleur:#4C6444;"></span>
-            <span class="spat" style="--hoek:135deg; --dot-kleur:#4A6FA5;"></span>
-            <span class="spat" style="--hoek:225deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:270deg; --dot-kleur:#A63D40;"></span>
+            <span class="spat spat-1"></span>
+            <span class="spat spat-2"></span>
+            <span class="spat spat-3"></span>
+            <span class="spat spat-4"></span>
+            <span class="spat spat-5"></span>
+            <span class="spat spat-6"></span>
         </div>
     <?php endif; ?>
 
@@ -83,7 +87,7 @@ require __DIR__ . '/../includes/header.php';
                     </span>
                     <h3><?= htmlspecialchars($project['naam']) ?></h3>
                     <p>
-                        <span class="garen-swatch" style="background-color: <?= htmlspecialchars($project['garenkleur']) ?>"></span>
+                        <span class="garen-swatch <?= kleur_klasse($project['garenkleur']) ?>"></span>
                         <?= htmlspecialchars($project['garen']) ?> — naald <?= htmlspecialchars($project['haaknaaldmaat']) ?> mm
                     </p>
                     <?php if ($project['patroonnaam']): ?>

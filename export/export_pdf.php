@@ -23,15 +23,8 @@ if ($data === null) {
 // Dompdf zet HTML + CSS om naar een PDF. Daarom bouwen we hieronder gewoon
 // een HTML-tabel op. htmlspecialchars() is hier net zo nodig als op de
 // gewone pagina's: de gegevens zijn invoer van gebruikers.
-$html = '<style>
-    body { font-family: DejaVu Sans, sans-serif; font-size: 10px; color: #2B2A28; }
-    h1 { font-size: 18px; color: #A63D40; margin-bottom: 2px; }
-    p.sub { margin: 0 0 12px; color: #5A5750; }
-    table { width: 100%; border-collapse: collapse; }
-    th { background: #4C6444; color: #fff; text-align: left; padding: 5px; }
-    td { padding: 5px; border-bottom: 1px solid #E4DED2; vertical-align: top; }
-    tr:nth-child(even) td { background: #EFEAE0; }
-</style>';
+// De opmaak staat in een extern bestand (assets/css/pdf.css) en wordt hier in de PDF gezet
+$html = '<style>' . file_get_contents(__DIR__ . '/../assets/css/pdf.css') . '</style>';
 $html .= '<h1>' . htmlspecialchars($data['titel']) . '</h1>';
 $html .= '<p class="sub">Haakdraad — ' . htmlspecialchars($_SESSION['gebruikersnaam'] ?? '') . ' — ' . date('d-m-Y') . '</p>';
 

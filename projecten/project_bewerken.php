@@ -110,12 +110,12 @@ require __DIR__ . '/../includes/header.php';
     <?php if ($succes): ?>
         <div class="melding succes">
             Wijzigingen opgeslagen. <a href="projecten.php">Terug naar overzicht</a>.
-            <span class="spat" style="--hoek:0deg; --dot-kleur:#A63D40;"></span>
-            <span class="spat" style="--hoek:45deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:90deg; --dot-kleur:#4C6444;"></span>
-            <span class="spat" style="--hoek:135deg; --dot-kleur:#4A6FA5;"></span>
-            <span class="spat" style="--hoek:225deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:270deg; --dot-kleur:#A63D40;"></span>
+            <span class="spat spat-1"></span>
+            <span class="spat spat-2"></span>
+            <span class="spat spat-3"></span>
+            <span class="spat spat-4"></span>
+            <span class="spat spat-5"></span>
+            <span class="spat spat-6"></span>
         </div>
     <?php endif; ?>
     <?php if (!empty($fouten)): ?>
@@ -191,7 +191,7 @@ require __DIR__ . '/../includes/header.php';
     </form>
 
     <!-- dubbel check als je wilt verwijderen  -->
-    <form method="post" action="project_bewerken.php?id=<?= $id ?>" style="margin-top: 16px;" onsubmit="return confirm('Weet je zeker dat je dit project wilt verwijderen?');">
+    <form class="marge-boven" method="post" action="project_bewerken.php?id=<?= $id ?>" onsubmit="return confirm('Weet je zeker dat je dit project wilt verwijderen?');">
         <input type="hidden" name="actie" value="verwijderen">
         <input type="hidden" name="id" value="<?= $id ?>">
         <button type="submit" class="knop secundair">Project verwijderen</button>

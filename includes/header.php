@@ -17,6 +17,11 @@ $huidige_pagina = basename($_SERVER['PHP_SELF']);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= $basis ?>assets/css/style.css">
+    <?php if (!empty($extra_css)): ?>
+    <!-- Internal stylesheet met de kleuren uit de database (alleen gevalideerde kleurcodes, zie helpers.php) -->
+    <style>
+<?= $extra_css ?>    </style>
+    <?php endif; ?>
 </head>
 <body>
 

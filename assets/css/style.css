@@ -356,7 +356,7 @@ a { color: var(--kleur-bramenrood); }
 /* Garenspetter-animatie: kleine gekleurde bolletjes die vanuit de melding
    naar buiten spatten en vervagen — de visuele bevestiging dat er iets is
    toegevoegd, verwijderd of aangepast. Elk bolletje krijgt zijn eigen
-   richting (--hoek) en kleur (--dot-kleur) mee via een inline style. */
+   richting (--hoek) en kleur (--dot-kleur) mee via de klassen .spat-1 t/m .spat-6. */
 .spat {
     position: absolute;
     left: 16px;
@@ -370,6 +370,13 @@ a { color: var(--kleur-bramenrood); }
     pointer-events: none;
 }
 
+.spat-1 { --hoek: 0deg;   --dot-kleur: #A63D40; }
+.spat-2 { --hoek: 45deg;  --dot-kleur: #C98A3B; }
+.spat-3 { --hoek: 90deg;  --dot-kleur: #4C6444; }
+.spat-4 { --hoek: 135deg; --dot-kleur: #4A6FA5; }
+.spat-5 { --hoek: 225deg; --dot-kleur: #C98A3B; }
+.spat-6 { --hoek: 270deg; --dot-kleur: #A63D40; }
+
 @keyframes spat-uit {
     0%   { opacity: 1; transform: rotate(var(--hoek)) translateY(0) scale(1); }
     70%  { opacity: 1; transform: rotate(var(--hoek)) translateY(-50px) scale(1); }
@@ -379,6 +386,12 @@ a { color: var(--kleur-bramenrood); }
 @media (prefers-reduced-motion: reduce) {
     .spat { animation: none; opacity: 0; }
 }
+
+/* Extra ruimte boven een element (vervangt de vroegere inline style="margin-top: 16px;") */
+.marge-boven { margin-top: 16px; }
+
+/* Reservekleur voor een garenbolletje als de kleurcode uit de database ongeldig is */
+.kleur-standaard { background-color: #cccccc; }
 
 /* ---------- Filterbalk ---------- */
 .filterbalk {

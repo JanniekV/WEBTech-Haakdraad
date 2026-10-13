@@ -4,6 +4,7 @@ $basis = '';
 // Databaseverbinding laden en de paginatitel instellen vóórdat de gedeelde header wordt ingeladen (header.php gebruikt $paginatitel voor de <title>-tag)
 require 'includes/db.php';
 require 'includes/auth.php';
+require 'includes/helpers.php';
 // vereis_login() stuurt je meteen naar inloggen.php als je nog niet bent ingelogd — deze regel staat daarom bovenaan elke pagina die alleen voor ingelogde gebruikers toegankelijk is.
 vereis_login();
 
@@ -148,6 +149,9 @@ $beschikbare_projecten = $stmt->fetchAll();
 $flash_bericht = haal_flash_bericht();
 
 //start daadwerkelijk de pagina output
+// De garenkleuren van de prioriteitenlijst worden als CSS-klassen in de <head> gezet (zie includes/helpers.php)
+$extra_css = kleur_css(array_column($prioriteiten, 'garenkleur'));
+
 require 'includes/header.php';
 ?>
 
@@ -182,12 +186,12 @@ require 'includes/header.php';
     <?php if ($flash_bericht): ?>
         <div class="melding succes">
             <?= htmlspecialchars($flash_bericht) ?>
-            <span class="spat" style="--hoek:0deg; --dot-kleur:#A63D40;"></span>
-            <span class="spat" style="--hoek:45deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:90deg; --dot-kleur:#4C6444;"></span>
-            <span class="spat" style="--hoek:135deg; --dot-kleur:#4A6FA5;"></span>
-            <span class="spat" style="--hoek:225deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:270deg; --dot-kleur:#A63D40;"></span>
+            <span class="spat spat-1"></span>
+            <span class="spat spat-2"></span>
+            <span class="spat spat-3"></span>
+            <span class="spat spat-4"></span>
+            <span class="spat spat-5"></span>
+            <span class="spat spat-6"></span>
         </div>
     <?php endif; ?>
 
@@ -219,7 +223,7 @@ require 'includes/header.php';
                             <?= $item['status'] === 'todo' ? 'To-Do' : ($item['status'] === 'wip' ? 'Onderhanden' : 'Voltooid') ?>
                         </span>
                         <strong>
-                            <span class="garen-swatch" style="background-color: <?= htmlspecialchars($item['garenkleur']) ?>"></span>
+                            <span class="garen-swatch <?= kleur_klasse($item['garenkleur']) ?>"></span>
                             <?= htmlspecialchars($item['naam']) ?>
                         </strong>
 

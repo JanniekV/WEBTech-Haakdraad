@@ -77,12 +77,12 @@ require __DIR__ . '/../includes/header.php';
             <?php if ($mail_gelukt): ?>
                 Een bevestiging is gemaild naar <?= htmlspecialchars($gebruiker_email) ?>.
             <?php endif; ?>
-            <span class="spat" style="--hoek:0deg; --dot-kleur:#A63D40;"></span>
-            <span class="spat" style="--hoek:45deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:90deg; --dot-kleur:#4C6444;"></span>
-            <span class="spat" style="--hoek:135deg; --dot-kleur:#4A6FA5;"></span>
-            <span class="spat" style="--hoek:225deg; --dot-kleur:#C98A3B;"></span>
-            <span class="spat" style="--hoek:270deg; --dot-kleur:#A63D40;"></span>
+            <span class="spat spat-1"></span>
+            <span class="spat spat-2"></span>
+            <span class="spat spat-3"></span>
+            <span class="spat spat-4"></span>
+            <span class="spat spat-5"></span>
+            <span class="spat spat-6"></span>
         </div>
         <?php if (!$mail_gelukt): ?>
             <div class="melding fout">Je bericht is wel opgeslagen, maar de bevestigingsmail kon niet worden verstuurd.</div>

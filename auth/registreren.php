@@ -101,7 +101,7 @@ require __DIR__ . '/../includes/header.php';
         <button type="submit" class="knop">Account aanmaken</button>
     </form>
 
-    <p style="margin-top: 16px;">Heb je al een account? <a href="inloggen.php">Log hier in</a>.</p>
+    <p class="marge-boven">Heb je al een account? <a href="inloggen.php">Log hier in</a>.</p>
 </section>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

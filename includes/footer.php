@@ -1,4 +1,10 @@
 <!-- Sluit de main pagina weer die geopend was in de header  -->
+ <?php
+// $basis wordt gezet door de pagina die dit bestand invoegt ('../' in een submap, anders leeg).
+// Deze regel zorgt dat footer.php ook werkt als dat een keer niet is gebeurd.
+$basis = $basis ?? '';
+?>
+</main>
 </main>
 
 <svg class="schulprand" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
