@@ -3,20 +3,16 @@
 // PDO staat voor PHP Data Objects.
 // geeft PDO je één consistente set aan methodes (->prepare(), ->execute(), ->fetch(), etc.) die voor meerdere databasesystemen werkt
 
-// De inloggegevens staan niet meer in dit bestand, maar in db_config.php. Dat
-// bestand staat in .gitignore, zodat de gegevens niet op GitHub terechtkomen.
-// Bestaat het bestand niet (bijvoorbeeld na een verse clone van GitHub), dan
-// krijg je een duidelijke melding in plaats van een onbegrijpelijke fout.
-if (!file_exists(__DIR__ . '/db_config.php')) {
-    die('db_config.php ontbreekt. Kopieer includes/db_config.example.php naar includes/db_config.php en vul je databasegegevens in.');
-}
-// require geeft de array terug die db_config.php met "return" teruggeeft
-$config = require __DIR__ . '/db_config.php';
+// De inloggegevens staan niet in dit bestand, maar in het .env-bestand in de
+// hoofdmap. Dat bestand staat in .gitignore, zodat de gegevens niet op GitHub
+// terechtkomen. env.php laadt het .env-bestand (via de Composer-library
+// vlucas/phpdotenv) en geeft ons de functie env() om waarden op te halen.
+require_once __DIR__ . '/env.php';
 
-$db_host = $config['host'];
-$db_naam = $config['naam'];
-$db_user = $config['gebruiker'];
-$db_wachtwoord = $config['wachtwoord'];
+$db_host = env('DB_HOST', 'localhost');
+$db_naam = env('DB_NAAM', 'haaktracker');
+$db_user = env('DB_GEBRUIKER', 'root');
+$db_wachtwoord = env('DB_WACHTWOORD', 'root');
 
 // Maak een PDO-object aan voor de databaseverbinding
 try {

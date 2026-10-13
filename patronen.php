@@ -36,6 +36,12 @@ require 'includes/header.php';
         </div>
     <?php endif; ?>
 
+    <div class="export-knoppen">
+        <span>Exporteren:</span>
+        <a href="export_pdf.php?soort=patronen" class="knop secundair klein">PDF</a>
+        <a href="export_xls.php?soort=patronen" class="knop secundair klein">Excel</a>
+    </div>
+
     <p>De haakpatronen die je gebruikt of wilt gebruiken voor je projecten.</p>
 
     <!-- als er nog geen patronen zijn toegevoegd, wordt er een bericht weergegeven dat er nog geen patronen zijn en een link om het eerste patroon toe te voegen. Als er wel patronen zijn, worden ze weergegeven in een grid van kaarten. -->

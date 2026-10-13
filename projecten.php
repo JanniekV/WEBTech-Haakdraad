@@ -60,6 +60,13 @@ require 'includes/header.php';
         <a href="projecten.php?status=voltooid" class="<?= $filter === 'voltooid' ? 'actief' : '' ?>">Voltooid</a>
     </div>
 
+    <!-- Exportknoppen: ze nemen het gekozen filter mee, zodat je precies exporteert wat je op het scherm ziet -->
+    <div class="export-knoppen">
+        <span>Exporteren:</span>
+        <a href="export_pdf.php?soort=projecten&amp;status=<?= urlencode($filter) ?>" class="knop secundair klein">PDF</a>
+        <a href="export_xls.php?soort=projecten&amp;status=<?= urlencode($filter) ?>" class="knop secundair klein">Excel</a>
+    </div>
+
     <?php if (empty($projecten)): ?>
         <p>Geen projecten gevonden voor dit filter.</p>
     <?php else: ?>

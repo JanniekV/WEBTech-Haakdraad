@@ -12,8 +12,7 @@ en patronen bij te houden.
    Dit maakt de database `haaktracker` aan met twee tabellen en wat voorbeelddata.
 5. Open de site in je browser: `http://localhost/haakwebsite/`.
 
-Als je een ander MySQL-wachtwoord dan de standaard lege XAMPP-instelling gebruikt,
-pas dit dan aan in `includes/db.php` (`$db_wachtwoord`).
+Kopieer `.env.example` naar `.env` en vul je databasewachtwoord (en Mailtrap-gegevens) in.
 
 ## Mappenstructuur
 
@@ -53,3 +52,13 @@ haakwebsite/
 - Foto's uploaden per project
 - Zoekfunctie naast de statusfilter
 - Een `.htaccess` voor nettere URL's
+
+## Composer, .env en export
+
+Na het clonen: voer `composer install` uit (maakt de map `vendor/` aan) en kopieer
+`.env.example` naar `.env`. `vendor/` en `.env` staan in `.gitignore`.
+
+Gebruikte packages: `phpmailer/phpmailer` (feedbackmail), `dompdf/dompdf` (PDF-export),
+`phpoffice/phpspreadsheet` (Excel-export) en `vlucas/phpdotenv` (leest `.env`).
+Exporteren kan via de knoppen op de pagina's Projecten (met actief filter) en Patronen.
+PhpSpreadsheet heeft de PHP-extensies `gd` en `zip` nodig (in XAMPP/MAMP aan te zetten in php.ini).

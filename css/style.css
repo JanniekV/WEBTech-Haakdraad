@@ -488,6 +488,16 @@ a { color: var(--kleur-bramenrood); }
     margin-top: 0;
 }
 
+/* Exportknoppen (PDF / Excel) boven de overzichten */
+.export-knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px ;
+    font-size: 0.9rem;
+}
+
 .prioriteit-toevoegen-form {
     margin-top: 20px;
     max-width: 480px;

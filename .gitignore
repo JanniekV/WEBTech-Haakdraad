@@ -1,10 +1,9 @@
+# Bevat inloggegevens (database en mailserver). Het voorbeeldbestand
+# ".env.example" bevat géén echte gegevens en hoort wél op GitHub.
+.env
+
 # Door Composer gegenereerd (herstel met "composer install")
 /vendor/
 
 # Logbestanden bevatten e-mailadressen en gebruikersfeedback
 /logs/
-
-# Bevatten inloggegevens (database en mailserver). De bestanden met
-# ".example" in de naam bevatten géén echte gegevens en horen wél op GitHub.
-/includes/db_config.php
-/includes/mail_config.php

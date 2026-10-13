@@ -17,12 +17,20 @@ function stuur_feedback_bevestiging(string $naar_adres, string $naar_naam, strin
     }
     require_once $autoload;
 
-    // mail_config.php staat in .gitignore, dus na een verse clone van GitHub
-    // bestaat het nog niet. Dan geven we een duidelijke melding terug.
-    if (!file_exists(__DIR__ . '/mail_config.php')) {
-        return ['ok' => false, 'fout' => 'mail_config.php ontbreekt (kopieer mail_config.example.php).'];
+    // De mailgegevens staan in het .env-bestand (dat in .gitignore staat).
+    // env.php laadt dat bestand. Ontbreekt MAIL_HOST, dan is .env niet ingevuld.
+    require_once __DIR__ . '/env.php';
+    if (env('MAIL_HOST') === null) {
+        return ['ok' => false, 'fout' => '.env ontbreekt of MAIL_HOST is niet ingevuld (kopieer .env.example naar .env).'];
     }
-    $config = require __DIR__ . '/mail_config.php';
+    $config = [
+        'host'       => env('MAIL_HOST'),
+        'poort'      => (int) env('MAIL_POORT', 2525),
+        'gebruiker'  => env('MAIL_GEBRUIKER', ''),
+        'wachtwoord' => env('MAIL_WACHTWOORD', ''),
+        'van_adres'  => env('MAIL_VAN_ADRES', 'noreply@haakdraad.test'),
+        'van_naam'   => env('MAIL_VAN_NAAM', 'Haakdraad'),
+    ];
 
     // true = PHPMailer gooit een Exception bij een fout, die we hieronder opvangen
     $mail = new PHPMailer(true);
