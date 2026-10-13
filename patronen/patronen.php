@@ -1,7 +1,10 @@
 <?php
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
 // Databaseverbinding laden en de paginatitel instellen vóórdat de gedeelde header wordt ingeladen (header.php gebruikt $paginatitel voor de <title>-tag)
-require 'includes/db.php';
-require 'includes/auth.php';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 vereis_login();
 
 $paginatitel = 'Patronen';
@@ -15,7 +18,7 @@ $patronen = $stmt->fetchAll();
 $flash_bericht = haal_flash_bericht();
 
 //start daadwerkelijk de pagina output
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -38,8 +41,8 @@ require 'includes/header.php';
 
     <div class="export-knoppen">
         <span>Exporteren:</span>
-        <a href="export_pdf.php?soort=patronen" class="knop secundair klein">PDF</a>
-        <a href="export_xls.php?soort=patronen" class="knop secundair klein">Excel</a>
+        <a href="../export/export_pdf.php?soort=patronen" class="knop secundair klein">PDF</a>
+        <a href="../export/export_xls.php?soort=patronen" class="knop secundair klein">Excel</a>
     </div>
 
     <p>De haakpatronen die je gebruikt of wilt gebruiken voor je projecten.</p>
@@ -70,4 +73,4 @@ require 'includes/header.php';
     <?php endif; ?>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,9 +1,12 @@
 <?php
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
 // Exporteert de projecten of patronen van de ingelogde gebruiker naar Excel (.xlsx).
 // Aanroepen met bv. export_xls.php?soort=patronen
-require 'includes/db.php';
-require 'includes/auth.php';
-require 'includes/export_data.php';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
+require __DIR__ . '/export_data.php';
 vereis_login();
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -19,7 +22,7 @@ $data = haal_export_data(
     $_GET['status'] ?? 'alle'
 );
 if ($data === null) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 

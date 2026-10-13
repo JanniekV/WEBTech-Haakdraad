@@ -1,7 +1,10 @@
 <?php
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
 // Databaseverbinding laden en de paginatitel instellen vóórdat de gedeelde header wordt ingeladen (header.php gebruikt $paginatitel voor de <title>-tag)
-require 'includes/db.php';
-require 'includes/auth.php';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 vereis_login();
 
 $paginatitel = 'Projecten';
@@ -32,7 +35,7 @@ $projecten = $stmt->fetchAll();
 // vorige pagina (zoals net een project verwijderen op project_bewerken.php).
 $flash_bericht = haal_flash_bericht();
 
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -63,8 +66,8 @@ require 'includes/header.php';
     <!-- Exportknoppen: ze nemen het gekozen filter mee, zodat je precies exporteert wat je op het scherm ziet -->
     <div class="export-knoppen">
         <span>Exporteren:</span>
-        <a href="export_pdf.php?soort=projecten&amp;status=<?= urlencode($filter) ?>" class="knop secundair klein">PDF</a>
-        <a href="export_xls.php?soort=projecten&amp;status=<?= urlencode($filter) ?>" class="knop secundair klein">Excel</a>
+        <a href="../export/export_pdf.php?soort=projecten&amp;status=<?= urlencode($filter) ?>" class="knop secundair klein">PDF</a>
+        <a href="../export/export_xls.php?soort=projecten&amp;status=<?= urlencode($filter) ?>" class="knop secundair klein">Excel</a>
     </div>
 
     <?php if (empty($projecten)): ?>
@@ -101,4 +104,4 @@ require 'includes/header.php';
     <?php endif; ?>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

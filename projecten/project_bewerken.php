@@ -1,7 +1,10 @@
 <?php
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
 // Databaseverbinding laden en de paginatitel instellen vóórdat de gedeelde header wordt ingeladen (header.php gebruikt $paginatitel voor de <title>-tag)
-require 'includes/db.php';
-require 'includes/auth.php';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 vereis_login();
 
 $paginatitel = 'Project bewerken';
@@ -98,7 +101,7 @@ if (!empty($fouten)) {
     $project = array_merge($project, $invoer);
 }
 
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -195,4 +198,4 @@ require 'includes/header.php';
     </form>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

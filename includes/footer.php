@@ -14,6 +14,6 @@
 </footer>
 
 <!-- Laad het script in aan het einde van de pagina, zodat de HTML eerst wordt ingeladen en daarna pas het script. Dit voorkomt dat het script probeert elementen te manipuleren die nog niet bestaan. -->
-<script src="js/script.js"></script>
+<script src="<?= $basis ?>assets/js/script.js"></script>
 </body>
 </html>

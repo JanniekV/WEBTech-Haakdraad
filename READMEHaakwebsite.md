@@ -17,22 +17,23 @@ Kopieer `.env.example` naar `.env` en vul je databasewachtwoord (en Mailtrap-geg
 ## Mappenstructuur
 
 ```
-haakwebsite/
-├── css/style.css          Alle styling, kleuren, animaties, responsive layout
-├── js/script.js           Mobiel menu + fade-in scroll-animatie
-├── includes/
-│   ├── db.php             Databaseverbinding (PDO)
-│   ├── header.php         Navigatiebalk + roterend logo (op elke pagina)
-│   └── footer.php         Footer + schulprand-motief
-├── index.php              Homepage
-├── projecten.php          Projectenoverzicht + filter op status
-├── project_toevoegen.php  Formulier om een project toe te voegen
-├── project_bewerken.php   Project bewerken/verwijderen
-├── patronen.php           Patronenoverzicht
-├── patroon_toevoegen.php  Formulier om een patroon toe te voegen
-├── patroon_bewerken.php   Patroon bewerken/verwijderen
-└── database.sql           Databaseschema + voorbeelddata
+WEBTech-Haakdraad/
+├── index.php              Homepage + prioriteitenlijst
+├── auth/                  inloggen.php, registreren.php, uitloggen.php
+├── projecten/             projecten.php, project_toevoegen.php, project_bewerken.php
+├── patronen/              patronen.php, patroon_toevoegen.php, patroon_bewerken.php
+├── export/                export_pdf.php, export_xls.php, export_data.php
+├── account/               backup.php, feedback.php
+├── includes/              db, env, auth, header, footer, mailer, logger
+├── assets/                css/, js/, images/
+├── logs/                  feedbacklog (staat in .gitignore)
+├── database.sql           Databaseschema + voorbeelddata
+├── composer.json / .lock  Composer-packages (vendor/ staat in .gitignore)
+└── .env.example           Voorbeeld voor .env (.env zelf staat in .gitignore)
 ```
+
+Pagina's in een submap zetten bovenaan `$basis = '../';`. Header, footer en
+`vereis_login()` gebruiken dat om links en redirects vanuit elke map te laten kloppen.
 
 ## Hoe elke uservstory is ingevuld
 

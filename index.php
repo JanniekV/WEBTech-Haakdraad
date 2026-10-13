@@ -1,4 +1,6 @@
 <?php
+// $basis is het pad terug naar de hoofdmap (leeg, want index.php staat zelf in de hoofdmap).
+$basis = '';
 // Databaseverbinding laden en de paginatitel instellen vóórdat de gedeelde header wordt ingeladen (header.php gebruikt $paginatitel voor de <title>-tag)
 require 'includes/db.php';
 require 'includes/auth.php';
@@ -153,8 +155,8 @@ require 'includes/header.php';
     <div>
         <h1>Van bol garen tot afgewerkt patroon</h1>
         <p>Houd bij welke haakprojecten klaar zijn en welke nog onderhanden zijn, samen met het patroon, garen en haaknaaldmaat die je gebruikte.</p>
-        <a href="project_toevoegen.php" class="knop">Nieuw project toevoegen</a>
-        <a href="projecten.php" class="knop secundair">Bekijk alle projecten</a>
+        <a href="projecten/project_toevoegen.php" class="knop">Nieuw project toevoegen</a>
+        <a href="projecten/projecten.php" class="knop secundair">Bekijk alle projecten</a>
     </div>
     <!-- Vergelijkbaar met het logo in de header, maar hier is het een grotere versie van het logo dat roterend wordt weergegeven. -->
     <svg class="hero-logo-groot" viewBox="0 0 100 100" role="img" aria-label="Roterend Haakdraad-logo">
@@ -263,7 +265,7 @@ require 'includes/header.php';
             <button type="submit" class="knop">Toevoegen aan prioriteitenlijst</button>
         </form>
     <?php elseif (empty($prioriteiten)): ?>
-        <p>Je hebt nog geen projecten om aan de lijst toe te voegen. <a href="project_toevoegen.php">Voeg er eerst een toe</a>.</p>
+        <p>Je hebt nog geen projecten om aan de lijst toe te voegen. <a href="projecten/project_toevoegen.php">Voeg er eerst een toe</a>.</p>
     <?php else: ?>
         <p>Al je projecten staan al op de prioriteitenlijst.</p>
     <?php endif; ?>

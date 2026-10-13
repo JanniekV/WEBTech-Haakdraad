@@ -19,7 +19,7 @@ function ingelogd(): bool
 function vereis_login(): void
 {
     if (!ingelogd()) {
-        header('Location: inloggen.php');
+        header('Location: ' . ($GLOBALS['basis'] ?? '') . 'auth/inloggen.php');
         exit;
     }
 }

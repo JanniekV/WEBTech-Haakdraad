@@ -1,9 +1,12 @@
 <?php
-require 'includes/db.php';
-require 'includes/auth.php';
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 
 if (ingelogd()) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -28,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($gebruiker && password_verify($wachtwoord, $gebruiker['wachtwoord_hash'])) {
         $_SESSION['gebruiker_id'] = $gebruiker['id'];
         $_SESSION['gebruikersnaam'] = $gebruiker['gebruikersnaam'];
-        header('Location: index.php');
+        header('Location: ../index.php');
         exit;
     }
 
@@ -37,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fout = 'Gebruikersnaam/e-mailadres of wachtwoord is onjuist.';
 }
 
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -64,4 +67,4 @@ require 'includes/header.php';
     <p style="margin-top: 16px;">Nog geen account? <a href="registreren.php">Maak er een aan</a>.</p>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

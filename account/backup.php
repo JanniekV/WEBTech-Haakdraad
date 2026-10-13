@@ -1,6 +1,9 @@
 <?php
-require 'includes/db.php';
-require 'includes/auth.php';
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 vereis_login();
 
 $paginatitel = 'Back-up maken';
@@ -215,7 +218,7 @@ if (isset($_GET['download'])) {
     stuur_backup_als_download($pdo, $_SESSION['gebruiker_id'], $_SESSION['gebruikersnaam']);
 }
 
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -267,4 +270,4 @@ require 'includes/header.php';
     </form>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

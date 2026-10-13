@@ -1,10 +1,13 @@
 <?php
-require 'includes/db.php';
-require 'includes/auth.php';
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 vereis_login();
 
-require 'includes/mailer.php';
-require 'includes/logger.php';
+require __DIR__ . '/../includes/mailer.php';
+require __DIR__ . '/../includes/logger.php';
 
 $paginatitel = 'Feedback';
 
@@ -61,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -109,4 +112,4 @@ require 'includes/header.php';
     </form>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

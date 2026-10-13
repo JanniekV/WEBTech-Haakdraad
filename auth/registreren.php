@@ -1,10 +1,13 @@
 <?php
-require 'includes/db.php';
-require 'includes/auth.php';
+// $basis is het pad terug naar de hoofdmap. header.php, footer.php en auth.php gebruiken dit
+// voor hun links, omdat deze pagina in een submap staat.
+$basis = '../';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/auth.php';
 
 // Al ingelogd? Dan hoeft niemand een nieuw account aan te maken.
 if (ingelogd()) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -55,12 +58,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // niet ook nog handmatig moet inloggen.
         $_SESSION['gebruiker_id'] = $pdo->lastInsertId();
         $_SESSION['gebruikersnaam'] = $invoer['gebruikersnaam'];
-        header('Location: index.php');
+        header('Location: ../index.php');
         exit;
     }
 }
 
-require 'includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="sectie">
@@ -101,4 +104,4 @@ require 'includes/header.php';
     <p style="margin-top: 16px;">Heb je al een account? <a href="inloggen.php">Log hier in</a>.</p>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
